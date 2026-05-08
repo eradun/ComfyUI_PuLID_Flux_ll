@@ -148,7 +148,11 @@ def pulid_forward_orig(
     control = None,
     transformer_options={},
     attn_mask: Tensor = None,
+    **kwargs,
 ) -> Tensor:
+    # video-studio fork: absorb future Flux core kwargs (e.g.
+    # `timestep_zero_index` introduced in ComfyUI 0.20.1) so this
+    # outdated wrapper signature doesn't TypeError when core evolves.
     patches_replace = transformer_options.get("patches_replace", {})
 
     if img.ndim != 3 or txt.ndim != 3:
